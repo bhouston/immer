@@ -164,6 +164,12 @@ export let set = (
 }
 
 /*#__PURE__*/
+/**
+ * @param {float64} x
+ * @param {float64} y
+ * @returns {boolean}
+ * @ensures result === Object.is(x, y)
+ */
 export function is(x: any, y: any): boolean {
 	// From: https://github.com/facebook/fbjs/blob/c69904a511b900266935168223063dd8772dfc40/packages/fbjs/src/core/shallowEqual.js
 	if (x === y) {
@@ -189,6 +195,11 @@ export let isFunction = (target: any): target is Function =>
 export let isBoolean = (target: any): target is boolean =>
 	typeof target === "boolean"
 
+/**
+ * @param {int} value
+ * @returns {boolean}
+ * @ensures result === (value >= 0 && value <= 4294967295)
+ */
 export function isArrayIndex(value: string | number): value is number | string {
 	const n = +value
 	return n >>> 0 === n && "" + n === "" + value
