@@ -44,8 +44,11 @@ interface ProducersFns {
 export type StrictMode = boolean | "class_only"
 
 export class Immer implements ProducersFns {
+	/** @type {boolean} */
 	autoFreeze_: boolean = true
+	/** @type {boolean} */
 	useStrictShallowCopy_: StrictMode = false
+	/** @type {boolean} */
 	useStrictIteration_: boolean = false
 
 	constructor(config?: {
@@ -182,6 +185,11 @@ export class Immer implements ProducersFns {
 	 *
 	 * By default, auto-freezing is enabled.
 	 */
+	/**
+	 * @param {boolean} value
+	 * @returns {void}
+	 * @ensures this.autoFreeze_ === value
+	 */
 	setAutoFreeze(value: boolean) {
 		this.autoFreeze_ = value
 	}
@@ -190,6 +198,11 @@ export class Immer implements ProducersFns {
 	 * Pass true to enable strict shallow copy.
 	 *
 	 * By default, immer does not copy the object descriptors such as getter, setter and non-enumrable properties.
+	 */
+	/**
+	 * @param {boolean} value
+	 * @returns {void}
+	 * @ensures this.useStrictShallowCopy_ === value
 	 */
 	setUseStrictShallowCopy(value: StrictMode) {
 		this.useStrictShallowCopy_ = value
@@ -201,10 +214,19 @@ export class Immer implements ProducersFns {
 	 *
 	 * By default, strict iteration is disabled (only enumerable string properties).
 	 */
+	/**
+	 * @param {boolean} value
+	 * @returns {void}
+	 * @ensures this.useStrictIteration_ === value
+	 */
 	setUseStrictIteration(value: boolean) {
 		this.useStrictIteration_ = value
 	}
 
+	/**
+	 * @returns {boolean}
+	 * @ensures result === this.useStrictIteration_
+	 */
 	shouldUseStrictIteration(): boolean {
 		return this.useStrictIteration_
 	}

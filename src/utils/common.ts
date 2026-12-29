@@ -182,17 +182,42 @@ export function is(x: any, y: any): boolean {
 export let isArray = Array.isArray
 
 /*#__PURE__*/
-export let isMap = (target: any): target is AnyMap => target instanceof Map
+/**
+ * @param {unknown} target
+ * @returns {boolean}
+ * @ensures implies(result, (typeof target === "object" || typeof target === "function") && target !== null)
+ */
+export const isMap = (target: any): target is AnyMap => target instanceof Map
 
 /*#__PURE__*/
-export let isSet = (target: any): target is AnySet => target instanceof Set
+/**
+ * @param {unknown} target
+ * @returns {boolean}
+ * @ensures implies(result, (typeof target === "object" || typeof target === "function") && target !== null)
+ */
+export const isSet = (target: any): target is AnySet => target instanceof Set
 
-export let isObjectish = (target: any) => typeof target === "object"
+/**
+ * @param {unknown} target
+ * @returns {boolean}
+ * @ensures result === (typeof target === "object")
+ */
+export const isObjectish = (target: any) => typeof target === "object"
 
-export let isFunction = (target: any): target is Function =>
+/**
+ * @param {unknown} target
+ * @returns {boolean}
+ * @ensures result === (typeof target === "function")
+ */
+export const isFunction = (target: any): target is Function =>
 	typeof target === "function"
 
-export let isBoolean = (target: any): target is boolean =>
+/**
+ * @param {unknown} target
+ * @returns {boolean}
+ * @ensures result === (target === true || target === false)
+ */
+export const isBoolean = (target: any): target is boolean =>
 	typeof target === "boolean"
 
 /**

@@ -66,4 +66,4 @@ website/.docusaurus
 
 .watchman-cookie*
 
-/verifyscript-common.js
+/verifyscript-*.js
