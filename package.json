@@ -26,6 +26,8 @@
   "types": "./dist/immer.d.ts",
   "sideEffects": false,
   "scripts": {
+    "vsc": "vsc",
+    "verify": "node prepare-verifyscript.mjs && vsc",
     "test": "vitest run && yarn test:build && yarn test:flow",
     "test:perf": "cd __performance_tests__ && node add-data.mjs && node todo.mjs && node incremental.mjs && node large-obj.mjs",
     "test:flow": "yarn flow check __tests__/flow",
@@ -92,6 +94,7 @@
     "tsup": "^6.7.0",
     "type-plus": "^7.6.2",
     "typescript": "^5.0.2",
+    "verifyscript": "0.0.24",
     "vite": "^6.4.2",
     "vitest": "^3.2.6"
   }
