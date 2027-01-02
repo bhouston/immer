@@ -65,5 +65,3 @@ website/.docusaurus
 .gitpod.yml
 
 .watchman-cookie*
-
-/verifyscript-*.js

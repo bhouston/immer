@@ -1,8 +1,8 @@
 module.exports = {
   isolated: true,
   files: [
-    'verifyscript-common.js',
-    'verifyscript-immer.js',
-    'verifyscript-immerClass.js',
+    'src/utils/common.ts',
+    'src/immer.ts',
+    'src/core/immerClass.ts',
   ],
 };
